@@ -124,6 +124,14 @@ export default function PublicNavbar() {
             Projects
           </NavLink>
           <NavLink
+            to="/certificates"
+            className={({ isActive }) =>
+              `portfolio-nav-item ${isActive ? 'portfolio-nav-active' : ''}`
+            }
+          >
+            Certificates
+          </NavLink>
+          <NavLink
             to="/collaborators"
             className={({ isActive }) =>
               `portfolio-nav-item ${isActive ? 'portfolio-nav-active' : ''}`
@@ -236,6 +244,15 @@ export default function PublicNavbar() {
               onClick={() => setMobileMenuOpen(false)}
             >
               Projects
+            </NavLink>
+            <NavLink
+              to="/certificates"
+              className={({ isActive }) =>
+                `portfolio-mobile-item ${isActive ? 'portfolio-mobile-active' : ''}`
+              }
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Certificates
             </NavLink>
             <NavLink
               to="/collaborators"

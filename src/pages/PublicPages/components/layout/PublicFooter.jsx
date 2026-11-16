@@ -26,6 +26,9 @@ export default function PublicFooter() {
             <Link to="/projects" className="portfolio-footer-link">
               Projects
             </Link>
+            <Link to="/certificates" className="portfolio-footer-link">
+              Certificates
+            </Link>
             <Link to="/collaborators" className="portfolio-footer-link">
               Collaborators
             </Link>

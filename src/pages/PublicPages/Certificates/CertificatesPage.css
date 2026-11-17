@@ -8,19 +8,19 @@
 
 .certificates-page-container {
   width: 100%;
-  max-width: 1220px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 
-/* Stack Layout for Horizontal Cards (Image Left, Details Right) */
+/* Minimal Grid Layout: 2 Columns on Desktop */
 .certificates-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 24px;
   width: 100%;
 }
 
-/* Mobile Responsiveness */
+/* Mobile & Tablet Responsiveness */
 @media (max-width: 640px) {
   .certificates-page-container {
     padding-top: 22px !important;
@@ -28,6 +28,7 @@
   }
 
   .certificates-grid {
+    grid-template-columns: 1fr;
     gap: 16px;
   }
 }

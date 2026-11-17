@@ -1,7 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
-  CheckBadgeIcon,
-  CalendarIcon,
   ExpandIcon,
   ExternalLinkIcon,
   ThreeDotsIcon,
@@ -55,131 +53,94 @@ export default function CertificateCard({ certificate, onPreview }) {
 
   return (
     <article className="cert-card" aria-labelledby={`cert-title-${certificate.id}`}>
-      {/* Left Column: Enlarged Certificate Image */}
-      <div
-        className="cert-card-media-wrap"
-        onClick={() => onPreview && onPreview(certificate)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            if (onPreview) onPreview(certificate);
-          }
-        }}
-        aria-label={`View full certificate for ${certificate.title}`}
-      >
-        <img
-          src={certificate.imageUrl}
-          alt={`Certificate preview for ${certificate.title}`}
-          className="cert-card-image"
-          loading="lazy"
-        />
-      </div>
-
-      {/* Right Column: Content Details */}
-      <div className="cert-card-content">
-        <div className="cert-card-top-row">
-          <div className="cert-card-issuer-group">
-            <span className="cert-card-issuer">
-              <CheckBadgeIcon size={14} className="cert-card-check-icon" />
-              {certificate.issuer}
-            </span>
-            <span className="cert-card-category">{certificate.category}</span>
-          </div>
-
-          {/* 3-Dots Action Menu at Top Right */}
-          <div className="cert-card-menu-container" ref={menuRef}>
-            <button
-              type="button"
-              className="cert-card-dots-btn"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={`More options for ${certificate.title}`}
-              aria-expanded={menuOpen}
-              aria-haspopup="true"
-            >
-              <ThreeDotsIcon size={18} />
-            </button>
-
-            {menuOpen && (
-              <div className="cert-card-dropdown" role="menu">
-                {onPreview && (
-                  <button
-                    type="button"
-                    className="cert-dropdown-item"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      onPreview(certificate);
-                    }}
-                    role="menuitem"
-                  >
-                    <ExpandIcon size={14} />
-                    <span>View Fullscreen</span>
-                  </button>
-                )}
-
-                {certificate.credentialId && (
-                  <button
-                    type="button"
-                    className="cert-dropdown-item"
-                    onClick={handleCopyId}
-                    role="menuitem"
-                  >
-                    <CopyIcon size={14} />
-                    <span>{copied ? 'Copied ID!' : 'Copy Credential ID'}</span>
-                  </button>
-                )}
-
-                {certificate.credentialUrl && (
-                  <a
-                    href={certificate.credentialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cert-dropdown-item"
-                    role="menuitem"
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <ExternalLinkIcon size={14} />
-                    <span>
-                      {isExternalVerification
-                        ? `Verify on ${certificate.issuer}`
-                        : 'View Credential Document'}
-                    </span>
-                  </a>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
-
+      {/* Top Header: Title on Left, 3 Dots Menu on Right */}
+      <div className="cert-card-header">
         <h3 id={`cert-title-${certificate.id}`} className="cert-card-title">
           {certificate.title}
         </h3>
 
-        <div className="cert-card-meta-row">
-          <span className="cert-card-meta-item">
-            <CalendarIcon size={13} />
-            <span>{certificate.issueDate}</span>
-          </span>
-          {certificate.credentialId && (
-            <span className="cert-card-meta-id">
-              ID: {certificate.credentialId}
-            </span>
+        {/* 3-Dots Action Menu */}
+        <div className="cert-card-menu-wrap" ref={menuRef}>
+          <button
+            type="button"
+            className="cert-card-dots-btn"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={`Options for ${certificate.title}`}
+            aria-expanded={menuOpen}
+            aria-haspopup="true"
+          >
+            <ThreeDotsIcon size={18} />
+          </button>
+
+          {menuOpen && (
+            <div className="cert-card-dropdown" role="menu">
+              {onPreview && (
+                <button
+                  type="button"
+                  className="cert-dropdown-item"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onPreview(certificate);
+                  }}
+                  role="menuitem"
+                >
+                  <ExpandIcon size={14} />
+                  <span>Preview Certificate</span>
+                </button>
+              )}
+
+              {certificate.credentialId && (
+                <button
+                  type="button"
+                  className="cert-dropdown-item"
+                  onClick={handleCopyId}
+                  role="menuitem"
+                >
+                  <CopyIcon size={14} />
+                  <span>{copied ? 'Copied ID!' : 'Copy Credential ID'}</span>
+                </button>
+              )}
+
+              {certificate.credentialUrl && (
+                <a
+                  href={certificate.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cert-dropdown-item"
+                  role="menuitem"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <ExternalLinkIcon size={14} />
+                  <span>
+                    {isExternalVerification
+                      ? `Verify on ${certificate.issuer}`
+                      : 'View Credential Document'}
+                  </span>
+                </a>
+              )}
+            </div>
           )}
         </div>
-
-        <p className="cert-card-desc">{certificate.description}</p>
-
-        {certificate.skills && certificate.skills.length > 0 && (
-          <div className="cert-card-skills" aria-label="Skills assessed">
-            {certificate.skills.map((skill) => (
-              <span key={skill} className="cert-card-skill-tag">
-                {skill}
-              </span>
-            ))}
-          </div>
-        )}
       </div>
+
+      {/* Date */}
+      <div className="cert-card-date-row">
+        <span className="cert-card-date">{certificate.issueDate}</span>
+      </div>
+
+      {/* Description */}
+      <p className="cert-card-desc">{certificate.description}</p>
+
+      {/* Skills */}
+      {certificate.skills && certificate.skills.length > 0 && (
+        <div className="cert-card-skills" aria-label="Skills assessed">
+          {certificate.skills.map((skill) => (
+            <span key={skill} className="cert-card-skill-tag">
+              {skill}
+            </span>
+          ))}
+        </div>
+      )}
     </article>
   );
 }

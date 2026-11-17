@@ -21,11 +21,12 @@
   border-color: var(--border-interactive);
 }
 
-/* Left Column: Enlarged Media Container (Clear and legible directly on card) */
+/* Left Column: Enlarged Media Container (Edge-to-edge, exact 4:3 fit) */
 .cert-card-media-wrap {
   position: relative;
-  width: clamp(520px, 60%, 720px);
+  width: clamp(520px, 58%, 680px);
   min-width: 480px;
+  aspect-ratio: 4 / 3;
   flex-shrink: 0;
   background-color: var(--bg-surface-subtle);
   border-right: 1px solid var(--border-subtle);
@@ -36,7 +37,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -47,9 +48,9 @@
 
 .cert-card-image {
   width: 100%;
-  height: auto;
-  max-height: 480px;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  display: block;
   background-color: transparent;
   border: none;
   box-shadow: none;
@@ -66,9 +67,9 @@
   flex-direction: column;
   flex: 1;
   min-width: 0;
-  padding: 28px 32px;
+  padding: 32px 36px;
   gap: 16px;
-  justify-content: flex-start;
+  justify-content: center;
   border-top-right-radius: var(--radius-lg, 12px);
   border-bottom-right-radius: var(--radius-lg, 12px);
 }
@@ -214,7 +215,7 @@
 .cert-card-title {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 1.25rem;
+  font-size: 1.3125rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.3;
@@ -247,8 +248,8 @@
 .cert-card-desc {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
-  line-height: 1.55;
+  font-size: 0.9375rem;
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 
@@ -281,22 +282,25 @@
   .cert-card-media-wrap {
     width: 100%;
     min-width: 100%;
-    aspect-ratio: auto;
+    aspect-ratio: 4 / 3;
     border-right: none;
     border-bottom: 1px solid var(--border-subtle);
     border-top-left-radius: var(--radius-lg, 12px);
     border-top-right-radius: var(--radius-lg, 12px);
     border-bottom-left-radius: 0;
-    padding: 16px;
+    padding: 0;
   }
 
   .cert-card-image {
-    max-height: 480px;
+    width: 100%;
+    height: 100%;
+    max-height: 520px;
   }
 
   .cert-card-content {
-    padding: 22px 20px;
+    padding: 24px 20px;
     gap: 14px;
+    justify-content: flex-start;
     border-top-right-radius: 0;
     border-bottom-left-radius: var(--radius-lg, 12px);
     border-bottom-right-radius: var(--radius-lg, 12px);

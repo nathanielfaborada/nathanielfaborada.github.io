@@ -1,4 +1,4 @@
-/* Certificate Card - Horizontal Layout (Image Left, Details Right)
+/* Certificate Card - Enlarged Horizontal Layout (Image Left, Details Right)
    Warm Coffee Design System Tokens */
 
 .cert-card {
@@ -8,7 +8,7 @@
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg, 12px);
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
@@ -21,20 +21,22 @@
   border-color: var(--border-interactive);
 }
 
-/* Left Column: Media Thumbnail Container */
+/* Left Column: Enlarged Media Container (Clear and legible directly on card) */
 .cert-card-media-wrap {
   position: relative;
-  width: clamp(280px, 36%, 380px);
-  min-width: 280px;
+  width: clamp(380px, 46%, 500px);
+  min-width: 360px;
   flex-shrink: 0;
   background-color: var(--bg-surface-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-top-left-radius: var(--radius-lg, 12px);
+  border-bottom-left-radius: var(--radius-lg, 12px);
   overflow: hidden;
   cursor: pointer;
-  border-right: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 20px;
   box-sizing: border-box;
 }
 
@@ -46,47 +48,18 @@
 .cert-card-image {
   width: 100%;
   height: auto;
-  max-height: 230px;
+  max-height: 330px;
   object-fit: contain;
   border-radius: 6px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
-  transition: transform 0.28s ease;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 
 .cert-card-media-wrap:hover .cert-card-image {
-  transform: scale(1.03);
-}
-
-.cert-card-media-overlay {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(19, 14, 11, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.cert-card-media-wrap:hover .cert-card-media-overlay,
-.cert-card-media-wrap:focus-visible .cert-card-media-overlay {
-  opacity: 1;
-}
-
-.cert-card-expand-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 20px;
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transform: scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
 /* Right Column: Content Area */
@@ -98,13 +71,24 @@
   padding: 24px 28px;
   gap: 12px;
   justify-content: space-between;
+  border-top-right-radius: var(--radius-lg, 12px);
+  border-bottom-right-radius: var(--radius-lg, 12px);
 }
 
+/* Top Row with Badges and 3-Dots Action Button */
 .cert-card-top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
+  position: relative;
+}
+
+.cert-card-issuer-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .cert-card-issuer {
@@ -135,6 +119,100 @@
   color: var(--text-muted);
 }
 
+/* 3-Dots Action Menu Container */
+.cert-card-menu-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.cert-card-dots-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  min-width: 36px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cert-card-dots-btn:hover,
+.cert-card-dots-btn[aria-expanded="true"] {
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.cert-card-dots-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.cert-card-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 50;
+  min-width: 190px;
+  padding: 6px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: certDropdownFade 0.15s ease-out;
+}
+
+@keyframes certDropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cert-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+  box-sizing: border-box;
+}
+
+.cert-dropdown-item:hover {
+  background-color: var(--bg-surface-subtle);
+  color: var(--accent-primary);
+}
+
+.cert-dropdown-item:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+}
+
+/* Certificate Title */
 .cert-card-title {
   margin: 0;
   font-family: var(--font-sans);
@@ -206,42 +284,13 @@
   border-top: 1px solid var(--border-subtle);
 }
 
-.cert-card-view-btn {
+.cert-card-verify-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
   min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--border-interactive);
-  border-radius: 8px;
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.cert-card-view-btn:hover {
-  background-color: var(--bg-surface-hover);
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-}
-
-.cert-card-view-btn:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-}
-
-.cert-card-verify-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 18px;
+  padding: 0 20px;
   border-radius: 8px;
   background-color: var(--accent-primary);
   color: var(--text-on-accent);
@@ -273,25 +322,25 @@
     aspect-ratio: 16 / 10;
     border-right: none;
     border-bottom: 1px solid var(--border-subtle);
+    border-top-left-radius: var(--radius-lg, 12px);
+    border-top-right-radius: var(--radius-lg, 12px);
+    border-bottom-left-radius: 0;
     padding: 14px;
   }
 
   .cert-card-image {
-    max-height: 200px;
+    max-height: 240px;
   }
 
   .cert-card-content {
     padding: 18px 16px;
-    gap: 10px;
+    gap: 12px;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: var(--radius-lg, 12px);
+    border-bottom-right-radius: var(--radius-lg, 12px);
   }
 
-  .cert-card-actions {
-    flex-wrap: wrap;
-  }
-
-  .cert-card-view-btn,
   .cert-card-verify-btn {
-    flex: 1;
-    min-width: 140px;
+    width: 100%;
   }
 }

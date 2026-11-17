@@ -1,6 +1,5 @@
 import React from 'react';
 import Avatar from '../../../../components/common/Avatar';
-import { ResumeDocIcon, ApplicationLetterIcon } from '../../../../components/common/Icons';
 import { PROFILE_DATA } from '../../../../data/profileData';
 import './HomeHero.css';
 
@@ -39,30 +38,6 @@ export default function HomeHero() {
               <span className="home-hero-chip">React & JavaScript</span>
               <span className="home-hero-chip">Node.js & Laravel</span>
               <span className="home-hero-chip">Databases & Systems</span>
-            </div>
-
-            {/* Document Action Triggers: Resume & Application Letter */}
-            <div className="home-hero-actions">
-              <a
-                href={PROFILE_DATA.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero-btn hero-btn-primary"
-                aria-label="View Resume (PDF)"
-              >
-                <ResumeDocIcon size={16} />
-                <span>Resume (PDF)</span>
-              </a>
-              <a
-                href={PROFILE_DATA.applicationLetterUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero-btn hero-btn-secondary"
-                aria-label="View Application Letter (PDF)"
-              >
-                <ApplicationLetterIcon size={16} />
-                <span>Application Letter (PDF)</span>
-              </a>
             </div>
           </div>
         </div>

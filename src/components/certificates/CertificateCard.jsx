@@ -3,13 +3,11 @@ import {
   ExpandIcon,
   ExternalLinkIcon,
   ThreeDotsIcon,
-  CopyIcon,
 } from '../common/Icons';
 import './CertificateCard.css';
 
 export default function CertificateCard({ certificate, onPreview }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
   const menuRef = useRef(null);
 
   const isExternalVerification =
@@ -39,17 +37,6 @@ export default function CertificateCard({ certificate, onPreview }) {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [menuOpen]);
-
-  const handleCopyId = () => {
-    if (certificate.credentialId) {
-      navigator.clipboard.writeText(certificate.credentialId);
-      setCopied(true);
-      setTimeout(() => {
-        setCopied(false);
-        setMenuOpen(false);
-      }, 1400);
-    }
-  };
 
   return (
     <article className="cert-card" aria-labelledby={`cert-title-${certificate.id}`}>
@@ -86,18 +73,6 @@ export default function CertificateCard({ certificate, onPreview }) {
                 >
                   <ExpandIcon size={14} />
                   <span>Preview Certificate</span>
-                </button>
-              )}
-
-              {certificate.credentialId && (
-                <button
-                  type="button"
-                  className="cert-dropdown-item"
-                  onClick={handleCopyId}
-                  role="menuitem"
-                >
-                  <CopyIcon size={14} />
-                  <span>{copied ? 'Copied ID!' : 'Copy Credential ID'}</span>
                 </button>
               )}
 

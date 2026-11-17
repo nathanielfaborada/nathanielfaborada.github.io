@@ -50,16 +50,14 @@
   height: auto;
   max-height: 480px;
   object-fit: contain;
-  border-radius: 6px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-surface);
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  transition: transform 0.28s ease;
 }
 
 .cert-card-media-wrap:hover .cert-card-image {
   transform: scale(1.02);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.12);
 }
 
 /* Right Column: Content Area */

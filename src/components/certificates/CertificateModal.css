@@ -116,9 +116,9 @@ body.certificate-modal-open {
   max-width: 100%;
   max-height: 65vh;
   object-fit: contain;
-  border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-  border: 1px solid var(--border-subtle);
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .cert-modal-footer {

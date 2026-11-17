@@ -1,6 +1,6 @@
 import React from 'react';
 import Avatar from '../../../../components/common/Avatar';
-import { ResumeDocIcon } from '../../../../components/common/Icons';
+import { ResumeDocIcon, ApplicationLetterIcon } from '../../../../components/common/Icons';
 import { PROFILE_DATA } from '../../../../data/profileData';
 import './HomeHero.css';
 
@@ -60,7 +60,7 @@ export default function HomeHero() {
                 className="hero-btn hero-btn-secondary"
                 aria-label="View Application Letter (PDF)"
               >
-                <ResumeDocIcon size={16} />
+                <ApplicationLetterIcon size={16} />
                 <span>Application Letter (PDF)</span>
               </a>
             </div>

@@ -10,6 +10,7 @@ import {
   TimesIcon,
   MailIcon,
   ResumeDocIcon,
+  ApplicationLetterIcon,
 } from '../../../../components/common/Icons';
 import { PROFILE_DATA } from '../../../../data/profileData';
 import { SITE_CONFIG } from '../../../../config';
@@ -183,6 +184,26 @@ export default function PublicNavbar() {
             title="LinkedIn"
           >
             <LinkedinIcon size={17} />
+          </a>
+          <a
+            href={PROFILE_DATA.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="portfolio-nav-icon-link portfolio-desktop-icon"
+            aria-label="View Resume (PDF)"
+            title="Resume (PDF)"
+          >
+            <ResumeDocIcon size={17} />
+          </a>
+          <a
+            href={PROFILE_DATA.applicationLetterUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="portfolio-nav-icon-link portfolio-desktop-icon"
+            aria-label="View Application Letter (PDF)"
+            title="Application Letter (PDF)"
+          >
+            <ApplicationLetterIcon size={17} />
           </a>
 
           {/* Mobile Menu Toggle Button */}

@@ -106,7 +106,8 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
+  margin-top: 18px;
 }
 
 .hero-btn {
@@ -357,6 +358,19 @@
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .home-hero-actions {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .home-hero-actions .hero-btn {
+    width: 100%;
+    justify-content: center;
   }
 
   /* Vertical 1-column stack: Project -> Experience -> Education -> Specialty */

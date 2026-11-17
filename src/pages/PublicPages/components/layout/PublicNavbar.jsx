@@ -185,30 +185,6 @@ export default function PublicNavbar() {
             <LinkedinIcon size={17} />
           </a>
 
-          {/* Desktop Document Links: Resume & Application Letter */}
-          <a
-            href={PROFILE_DATA.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="portfolio-nav-doc-btn portfolio-desktop-icon"
-            aria-label="View Resume (PDF)"
-            title="Resume (PDF)"
-          >
-            <ResumeDocIcon size={15} />
-            <span>Resume</span>
-          </a>
-          <a
-            href={PROFILE_DATA.applicationLetterUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="portfolio-nav-doc-btn portfolio-desktop-icon"
-            aria-label="View Application Letter (PDF)"
-            title="Application Letter (PDF)"
-          >
-            <ResumeDocIcon size={15} />
-            <span>Application Letter</span>
-          </a>
-
           {/* Mobile Menu Toggle Button */}
           <button
             type="button"

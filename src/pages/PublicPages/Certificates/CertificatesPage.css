@@ -8,7 +8,7 @@
 
 .certificates-page-container {
   width: 100%;
-  max-width: 1140px;
+  max-width: 1220px;
   margin: 0 auto;
 }
 
@@ -16,7 +16,7 @@
 .certificates-grid {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
   width: 100%;
 }
 

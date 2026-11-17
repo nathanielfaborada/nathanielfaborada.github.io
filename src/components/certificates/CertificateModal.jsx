@@ -57,20 +57,11 @@ export default function CertificateModal({ certificate, onClose }) {
         </div>
 
         <div className="cert-modal-body">
-          {certificate.iframeUrl ? (
-            <iframe
-              src={certificate.iframeUrl}
-              title={`${certificate.title} - ${certificate.issuer}`}
-              className="cert-modal-iframe"
-              loading="lazy"
-            />
-          ) : (
-            <img
-              src={certificate.imageUrl}
-              alt={`${certificate.title} - ${certificate.issuer}`}
-              className="cert-modal-image"
-            />
-          )}
+          <img
+            src={certificate.imageUrl}
+            alt={`${certificate.title} - ${certificate.issuer}`}
+            className="cert-modal-image"
+          />
         </div>
 
         <div className="cert-modal-footer">

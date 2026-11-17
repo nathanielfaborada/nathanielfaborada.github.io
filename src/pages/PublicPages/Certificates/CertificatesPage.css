@@ -12,11 +12,12 @@
   margin: 0 auto;
 }
 
-/* Grid Layout */
+/* Stack Layout for Horizontal Cards (Image Left, Details Right) */
 .certificates-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 24px;
+  width: 100%;
 }
 
 /* Mobile Responsiveness */
@@ -27,7 +28,6 @@
   }
 
   .certificates-grid {
-    grid-template-columns: 1fr;
     gap: 16px;
   }
 }

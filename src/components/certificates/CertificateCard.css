@@ -70,7 +70,7 @@
   min-width: 0;
   padding: 28px 32px;
   gap: 16px;
-  justify-content: space-between;
+  justify-content: flex-start;
   border-top-right-radius: var(--radius-lg, 12px);
   border-bottom-right-radius: var(--radius-lg, 12px);
 }
@@ -252,7 +252,6 @@
   font-size: 0.9rem;
   line-height: 1.55;
   color: var(--text-secondary);
-  flex: 1;
 }
 
 /* Skills Tags */
@@ -260,6 +259,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-top: 4px;
 }
 
 .cert-card-skill-tag {
@@ -272,42 +272,6 @@
   font-size: 0.6875rem;
   font-weight: 500;
   color: var(--text-secondary);
-}
-
-/* Action Controls (44px min tap target) */
-.cert-card-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 4px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.cert-card-verify-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 8px;
-  background-color: var(--accent-primary);
-  color: var(--text-on-accent);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.15s ease;
-}
-
-.cert-card-verify-btn:hover {
-  background-color: var(--accent-hover);
-}
-
-.cert-card-verify-btn:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
 }
 
 /* Responsive Stacking on Tablets and Phones */
@@ -338,9 +302,5 @@
     border-top-right-radius: 0;
     border-bottom-left-radius: var(--radius-lg, 12px);
     border-bottom-right-radius: var(--radius-lg, 12px);
-  }
-
-  .cert-card-verify-btn {
-    width: 100%;
   }
 }

@@ -130,7 +130,7 @@ export default function CertificateCard({ certificate, onPreview }) {
                   </button>
                 )}
 
-                {isExternalVerification && (
+                {certificate.credentialUrl && (
                   <a
                     href={certificate.credentialUrl}
                     target="_blank"
@@ -140,7 +140,11 @@ export default function CertificateCard({ certificate, onPreview }) {
                     onClick={() => setMenuOpen(false)}
                   >
                     <ExternalLinkIcon size={14} />
-                    <span>Verify on {certificate.issuer}</span>
+                    <span>
+                      {isExternalVerification
+                        ? `Verify on ${certificate.issuer}`
+                        : 'View Credential Document'}
+                    </span>
                   </a>
                 )}
               </div>
@@ -175,33 +179,6 @@ export default function CertificateCard({ certificate, onPreview }) {
             ))}
           </div>
         )}
-
-        {/* Action Controls: Verify Credential Button (No View Certificate button) */}
-        <div className="cert-card-actions">
-          {isExternalVerification ? (
-            <a
-              href={certificate.credentialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cert-card-verify-btn"
-              aria-label={`Verify ${certificate.title} on ${certificate.issuer}`}
-            >
-              <span>Verify Credential</span>
-              <ExternalLinkIcon size={14} />
-            </a>
-          ) : (
-            <a
-              href={certificate.credentialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cert-card-verify-btn"
-              aria-label={`View ${certificate.title} credential`}
-            >
-              <span>View Credential Document</span>
-              <ExternalLinkIcon size={14} />
-            </a>
-          )}
-        </div>
       </div>
     </article>
   );

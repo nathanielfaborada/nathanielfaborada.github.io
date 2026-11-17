@@ -13,32 +13,45 @@ export default function CertificateCard({ certificate, onPreview }) {
 
   return (
     <article className="cert-card" aria-labelledby={`cert-title-${certificate.id}`}>
-      {/* Thumbnail with Click to Preview */}
+      {/* Left Column: Live iframe for HackerRank or interactive image thumbnail */}
       <div
-        className="cert-card-media-wrap"
-        onClick={() => onPreview(certificate)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onPreview(certificate);
-          }
-        }}
-        aria-label={`View full certificate for ${certificate.title}`}
+        className={`cert-card-media-wrap ${certificate.iframeUrl ? 'has-iframe' : 'has-image'}`}
       >
-        <img
-          src={certificate.imageUrl}
-          alt={`Certificate preview for ${certificate.title}`}
-          className="cert-card-image"
-          loading="lazy"
-        />
-        <div className="cert-card-media-overlay" aria-hidden="true">
-          <span className="cert-card-expand-badge">
-            <ExpandIcon size={16} />
-            <span>Click to Preview</span>
-          </span>
-        </div>
+        {certificate.iframeUrl ? (
+          <iframe
+            src={certificate.iframeUrl}
+            title={`${certificate.title} certificate`}
+            className="cert-card-iframe"
+            loading="lazy"
+          />
+        ) : (
+          <div
+            className="cert-card-image-wrap"
+            onClick={() => onPreview(certificate)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onPreview(certificate);
+              }
+            }}
+            aria-label={`View full certificate for ${certificate.title}`}
+          >
+            <img
+              src={certificate.imageUrl}
+              alt={`Certificate preview for ${certificate.title}`}
+              className="cert-card-image"
+              loading="lazy"
+            />
+            <div className="cert-card-media-overlay" aria-hidden="true">
+              <span className="cert-card-expand-badge">
+                <ExpandIcon size={16} />
+                <span>Click to Preview</span>
+              </span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Content Details */}

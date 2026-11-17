@@ -8,15 +8,15 @@
 
 .certificates-page-container {
   width: 100%;
-  max-width: 1080px;
+  max-width: 860px;
   margin: 0 auto;
 }
 
-/* Minimal Grid Layout: 2 Columns on Desktop */
+/* Minimal Sequential List: Single Column Stack (magkakasunod-sunod) */
 .certificates-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
-  gap: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   width: 100%;
 }
 
@@ -28,7 +28,6 @@
   }
 
   .certificates-grid {
-    grid-template-columns: 1fr;
     gap: 16px;
   }
 }

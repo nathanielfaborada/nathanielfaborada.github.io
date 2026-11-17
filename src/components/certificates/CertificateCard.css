@@ -179,3 +179,13 @@
 .cert-card:hover .cert-card-skill-tag {
   border-color: var(--border-interactive);
 }
+
+@media (max-width: 640px) {
+  .cert-card {
+    padding: 18px 16px;
+  }
+
+  .cert-card-title {
+    font-size: 1.125rem;
+  }
+}

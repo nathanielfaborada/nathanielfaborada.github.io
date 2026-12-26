@@ -9,9 +9,9 @@ export const PROFILE_DATA = {
     "https://res.cloudinary.com/diwwqfwjb/image/upload/v1776094289/542451323_122191510964372800_7390414124574237799_n_kg4uvt.jpg",
   bannerUrl:
     "https://res.cloudinary.com/diwwqfwjb/image/upload/v1776094457/HeaderCoverPortfolioImage_dkzcih.png",
-  resumeUrl: "assets/Nathaniel_Faborada_Resume.pdf",
+  resumeUrl: "/assets/Nathaniel_Faborada_Resume.pdf",
   resumeLabel: "View Resume (PDF)",
-  applicationLetterUrl: "assets/Nathaniel_Faborada_Application_Letter.pdf",
+  applicationLetterUrl: "/assets/Nathaniel_Faborada_Application_Letter.pdf",
   applicationLetterLabel: "View Application Letter (PDF)",
   phone: "+63 9666712004",
   email: "faboradanathaniel@gmail.com",
